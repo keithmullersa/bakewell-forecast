@@ -1211,18 +1211,18 @@ function infoButtonHtml(ariaLabel, htmlContent) {
 
 const OBS_STALE_MIN = 90;
 const OBS_LIVE_URL = 'https://forecast.bakewell.workers.dev/api/observations';
-const OBS_INFO_HTML = 'The primary reading is from Skyshelter, an unofficial private weather station about 120 m south of the Mount Bakewell top launch (Weather Underground station IBURGE35). It sits on the hill near launch, but its exact mounting and sensor height are unverified, so treat this as a near-launch check rather than a calibrated launch instrument.\n\nIf Skyshelter is missing or more than 30 minutes old, we fall back to the Bureau of Meteorology automatic weather station at Cunderdin Airport, about 50 km ENE of launch and 215 m below it, with a standard 10 m mast. That is a rough regional check, not the wind at launch, and it updates about every 30 minutes.\n\nSkyshelter data is provided via Weather Underground. Fallback data \u00a9 <a href="https://www.bom.gov.au/copyright" target="_blank" rel="noopener noreferrer">Bureau of Meteorology</a>, used under the Bureau\u2019s non-commercial terms.\n\nAverage wind uses the same speed colours as the forecast (green below 22 km/h, orange from 22 to 31, red from 32). Gusts use the same spread and ratio rule as the forecast: orange at a 10 km/h spread, or a 1.5\u00d7 ratio when the average is 10 km/h or more, or a 22\u201331 km/h gust; red at a 16 km/h spread or a 32 km/h gust. Direction uses the E\u2013SSW launch window: green well inside (at least 20\u00b0 from the edges), orange near E or SSW, red outside, and uncoloured below 5 km/h. The chart under the current reading shows the last 3 hours of average wind, gusts and direction from Skyshelter, typically at about 10-minute intervals.';
+const OBS_INFO_HTML = 'The primary reading is from Skyshelter, an unofficial private weather station about 120 m south of the Mount Bakewell top launch (Weather Underground station IBURGE35). It sits at launch, but its exact mounting and sensor height are unverified, so treat this as a near-launch check rather than a calibrated launch instrument.\n\nIf Skyshelter is missing or more than 30 minutes old, we fall back to the Bureau of Meteorology automatic weather station at Cunderdin Airport, about 50 km ENE of launch and 215 m below it, with a standard 10 m mast. That is a rough regional check, not the wind at launch, and it updates about every 30 minutes.\n\nSkyshelter data is provided via Weather Underground. Fallback data \u00a9 <a href="https://www.bom.gov.au/copyright" target="_blank" rel="noopener noreferrer">Bureau of Meteorology</a>, used under the Bureau\u2019s non-commercial terms.\n\nAverage wind uses the same speed colours as the forecast (green below 22 km/h, orange from 22 to 31, red from 32). Gusts use the same spread and ratio rule as the forecast: orange at a 10 km/h spread, or a 1.5\u00d7 ratio when the average is 10 km/h or more, or a 22\u201331 km/h gust; red at a 16 km/h spread or a 32 km/h gust. Direction uses the E\u2013SSW launch window: green well inside (at least 20\u00b0 from the edges), orange near E or SSW, red outside, and uncoloured below 5 km/h. The chart under the current reading shows the last 3 hours of average wind, gusts and direction from Skyshelter, typically at about 10-minute intervals.';
 
 function obsCardTitle(data) {
   if (data && data.source === 'bom_cunderdin') return 'Observed \u00b7 BoM Cunderdin Airport';
-  return 'Observed \u00b7 Skyshelter (near launch)';
+  return 'Observed \u00b7 Skyshelter (at launch)';
 }
 
 function obsMetaPrefix(data) {
   if (data && data.source === 'bom_cunderdin') {
     return '50 km ENE \u00b7 215 m below launch \u00b7 10 m mast';
   }
-  return '~120 m S of launch \u00b7 private station via Weather Underground';
+  return 'At launch \u00b7 private station via Weather Underground';
 }
 
 
